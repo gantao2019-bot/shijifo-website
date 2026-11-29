@@ -15,7 +15,9 @@
 <meta property="og:url" content="https://www.shijifo.com/en/" />
 <meta property="og:image" content="https://www.shijifo.com/logo.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="/logo.jpg" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <title>Hong Kong Century Family Office | One family's Hong Kong — arranged once, managed for the long term</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -67,8 +69,7 @@
   nav.main a{text-decoration:none;font-size:15px;color:var(--ink);padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
   nav.main a:hover{color:var(--navy)}
   nav.main a.active{color:var(--navy);font-weight:700;border-bottom-color:var(--navy)}
-  .lang-switch{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid #b9c7da;border-radius:999px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em;white-space:nowrap}
-  .lang-switch:hover{border-color:var(--navy);background:var(--panel)}
+  nav.main a.en{font-weight:700;color:var(--navy);letter-spacing:.06em}
   .btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:0 22px;min-height:48px;border:0;cursor:pointer;justify-content:center}
   .btn:hover{background:var(--red-dark)}
   .btn .arr{font-weight:400}
@@ -300,8 +301,6 @@
     nav.main{display:none}
     .burger{display:block}
     header .btn{display:none}
-    .lang-switch{margin-left:auto;min-height:44px}
-    .burger{margin-left:0}
     .hero-grid{grid-template-columns:1fr;gap:44px;padding-top:52px}
     .svc-row{grid-template-columns:110px minmax(0,1fr);}
     .outcome{grid-column:2;border-left:0;padding-left:0}
@@ -352,8 +351,8 @@
       <a href="/en/#process">How We Work</a>
       <a href="/en/#insights">Insights</a>
       <a href="/en/#join">Join Century</a>
+      <a href="/" class="en">中文</a>
     </nav>
-    <a class="lang-switch" href="/" lang="zh-Hant" aria-label="切換到中文版">中文</a>
     <a class="btn" href="/en/#contact">Submit a Request <span class="arr">↗</span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>

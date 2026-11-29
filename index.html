@@ -66,7 +66,8 @@
   nav.main a{text-decoration:none;font-size:15px;color:var(--ink);padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
   nav.main a:hover{color:var(--navy)}
   nav.main a.active{color:var(--navy);font-weight:700;border-bottom-color:var(--navy)}
-  nav.main a.en{font-weight:700;color:var(--navy);letter-spacing:.06em}
+  .lang-switch{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid #b9c7da;border-radius:999px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em;white-space:nowrap}
+  .lang-switch:hover{border-color:var(--navy);background:var(--panel)}
   .btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:0 22px;min-height:48px;border:0;cursor:pointer;justify-content:center}
   .btn:hover{background:var(--red-dark)}
   .btn .arr{font-weight:400}
@@ -298,6 +299,8 @@
     nav.main{display:none}
     .burger{display:block}
     header .btn{display:none}
+    .lang-switch{margin-left:auto;min-height:44px}
+    .burger{margin-left:0}
     .hero-grid{grid-template-columns:1fr;gap:44px;padding-top:52px}
     .svc-row{grid-template-columns:110px minmax(0,1fr);}
     .outcome{grid-column:2;border-left:0;padding-left:0}
@@ -349,6 +352,7 @@
       <a href="#insights">專業洞察</a>
       <a href="#join">加入世紀</a>
     </nav>
+    <a class="lang-switch" href="/en/" lang="en" aria-label="Switch to English version">EN</a>
     <a class="btn" href="#contact">提交需求 <span class="arr">↗</span></a>
     <button class="burger" id="burger" aria-label="打開選單" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -361,6 +365,7 @@
     <a href="#insights">專業洞察</a>
     <a href="#join">加入世紀</a>
     <a href="#contact">聯繫方式</a>
+    <a href="/en/" lang="en">English</a>
     <a class="btn" href="#contact">提交需求 ↗</a>
   </div>
 </header>

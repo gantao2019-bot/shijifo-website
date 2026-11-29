@@ -23,16 +23,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "教育決策應面向孩子更長遠的未來", "description": "好的路徑不只通往院校，也支持能力、視野與人生選擇。", "datePublished": "2026-11-29", "author": {"@type": "Organization", "name": "世紀家族辦公室（香港）有限公司"}, "publisher": {"@type": "Organization", "name": "世紀家族辦公室（香港）有限公司"}, "mainEntityOfPage": "https://www.shijifo.com/articles/education-future.html", "inLanguage": "zh-Hant"}</script>
 <style>
-  :root{--navy:#0a2a5e;--navy-2:#0d346f;--red:#d9232e;--ink:#20303f;--muted:#5d6f83;--faint:#8b9cae;--line:#d9e1ec;--line-soft:#e6ecf3;--panel:#eef2f7;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+  :root{--navy:#0a2a5e;--navy-2:#0d346f;--navy-deep:#071f47;--navy-footer:#04122c;--red:#d9232e;--red-dark:#b91c26;--ink:#20303f;--muted:#5d6f83;--faint:#8b9cae;--line:#d9e1ec;--line-soft:#e6ecf3;--bg:#f5f7fa;--panel:#eef2f7;--white:#ffffff;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
   *{box-sizing:border-box}
   body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);border-bottom:3px solid var(--navy)}
+  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);border-bottom:3px solid var(--navy);box-shadow:0 1px 0 var(--line-soft)}
   header::after{content:"";position:absolute;right:0;bottom:-3px;height:3px;width:180px;background:var(--red)}
-  .bar{display:flex;align-items:center;gap:28px;height:76px;max-width:860px;margin:0 auto;padding:0 28px}
-  .brand{font-family:var(--serif);font-weight:900;font-size:19px;color:var(--navy);text-decoration:none}
+  .bar{display:flex;align-items:center;gap:28px;height:76px;max-width:1380px;margin:0 auto;padding:0 28px}
+  .brand{display:flex;align-items:center;flex:none;text-decoration:none}
+  .brand img{height:52px;width:auto}
   nav.main{margin-left:auto;display:flex;align-items:center;gap:6px}
-  nav.main a{text-decoration:none;font-size:15px;color:var(--ink);padding:10px 12px}
+  nav.main a{text-decoration:none;font-size:15px;color:var(--ink);padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
   nav.main a:hover{color:var(--navy)}
   .lang-switch{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid #b9c7da;border-radius:999px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em;white-space:nowrap}
   .lang-switch:hover{border-color:var(--navy);background:var(--panel)}
@@ -48,11 +49,22 @@
   table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
   .disclaimer{margin-top:44px;background:var(--panel);padding:20px 24px;font-size:13px;line-height:1.9;color:var(--muted)}
   .next{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
-  .next a{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:0 22px;min-height:48px}
+  .next a{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:0 22px;min-height:48px}
   .next a.ghost{background:transparent;color:var(--navy);border:1px solid #b9c7da}
-  footer{border-top:1px solid var(--line-soft);padding:28px;text-align:center;color:var(--faint);font-size:13px;line-height:1.9}
-  footer a{color:var(--navy)}
-  @media(max-width:640px){main{padding:36px 22px 70px}nav.main a{padding:10px 6px}.bar{gap:12px;padding:10px 18px;height:auto;min-height:64px;flex-wrap:wrap;row-gap:10px}.brand{font-size:16px}.lang-switch{margin-left:auto;min-height:44px;padding:0 12px}}
+    footer{background:var(--navy-footer);color:#93aacd;padding:70px 0 0}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,1fr);gap:44px;padding-bottom:52px}
+  footer .brand img{height:56px}
+  footer .co{color:#e8effa;font-weight:700;margin:20px 0 6px;font-size:15.5px}
+  footer .co-en{font-size:11.5px;letter-spacing:.14em;line-height:1.8;color:#7e97bd}
+  footer .slogan{font-size:13.5px;margin-top:18px;color:#93aacd}
+  footer h4{color:#7e97bd;font-size:12px;letter-spacing:.18em;margin:6px 0 14px;font-weight:700}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin-bottom:10px;font-size:14.5px}
+  footer a{color:#c9d8ee;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+  footer a:hover{color:#fff}
+  .foot-bar{border-top:1px solid #16305c;padding:22px 0 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px;color:#7e97bd}
+  .wrap{max-width:1380px;margin:0 auto;padding:0 28px}
+  @media(max-width:640px){main{padding:36px 22px 70px}nav.main a{padding:10px 6px}.bar{gap:12px;padding:10px 18px;height:auto;min-height:64px;flex-wrap:wrap;row-gap:10px}.brand img{height:40px}.lang-switch{margin-left:auto;min-height:44px;padding:0 12px}.foot-grid{grid-template-columns:1fr;gap:28px}.wrap{padding:0 18px}footer{padding:48px 0 0}}
 
   .share{margin-top:44px;border-top:1px solid var(--line-soft);padding-top:28px}
   .share h3{font-size:15px;letter-spacing:.14em;margin:0 0 16px}
@@ -77,7 +89,7 @@
 </head>
 <body>
 <header><div class="bar">
-<a class="brand" href="/">世紀家族辦公室（香港）</a>
+<a class="brand" href="/" aria-label="世紀家族辦公室（香港）"><img src="/logo.jpg" alt="世紀家辦 SHIJIJIABAN — 世紀家族辦公室（香港）有限公司" /></a>
 <nav class="main"><a href="/#insights">專業洞察</a><a href="/trust.html">信任</a><a href="/">返回首頁</a></nav><a class="lang-switch" href="/en/articles/education-future.html" lang="en" aria-label="Switch to English version">EN</a>
 </div></header>
 <main>
@@ -113,7 +125,48 @@
 </nav>
 <div class="next"><a class="ghost" href="/">← 返回首頁</a><a class="ghost" href="/#insights">專業洞察</a></div>
 </main>
-<footer>世紀家族辦公室（香港）有限公司<br /><a href="/">www.shijifo.com</a> · <a href="/#insights">專業洞察</a></footer>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/"><img src="/logo.jpg" alt="世紀家辦 SHIJIJIABAN" /></a>
+        <p class="co">世紀家族辦公室（香港）有限公司</p>
+        <p class="co-en">HONG KONG CENTURY<br />FAMILY OFFICE LIMITED</p>
+        <p class="slogan">一家人的香港，一次辦妥，長期管好。</p>
+      </div>
+      <div>
+        <h4>核心服務</h4>
+        <ul>
+          <li><a href="/#svc-wealth">家族財富傳承</a></li>
+          <li><a href="/#svc-identity">全球身份規劃</a></li>
+          <li><a href="/#svc-education">子女教育規劃</a></li>
+          <li><a href="/#svc-health">高端醫療服務</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>專業洞察</h4>
+        <ul>
+          <li><a href="/#insights">香港身份規劃全景</a></li>
+          <li><a href="/#insights">財富傳承</a></li>
+          <li><a href="/#insights">身份規劃</a></li>
+          <li><a href="/#insights">教育規劃</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>香港辦公室</h4>
+        <ul>
+          <li>香港九龍尖沙咀麼地道 62 號永安廣場 9 樓 3-4 室</li>
+          <li><a href="mailto:info@shijifo.com">info@shijifo.com</a></li>
+          <li><a href="/#contact">提交需求 ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© 2026 世紀家族辦公室（香港）有限公司</span>
+      <span>本網站內容僅供一般資訊參考，不構成投資、法律、稅務、移民或醫療建議。</span>
+    </div>
+  </div>
+</footer>
 <script>
 function copyArticleLink(btn,url,msg){var label=btn.getAttribute('data-label');function done(){btn.textContent='\u5df2\u8907\u88fd \u2713';var h=document.getElementById('share-hint');if(h){h.textContent=msg;}setTimeout(function(){btn.textContent=label;if(h){h.textContent='';};},2500);}function fallback(){var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');done();}catch(e){window.prompt('\u8acb\u624b\u52d5\u8907\u88fd\u9023\u7d50\uff1a',url);}document.body.removeChild(ta);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){fallback();});}else{fallback();}}
 </script>

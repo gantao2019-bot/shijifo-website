@@ -24,18 +24,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@600;700;900&display=swap" rel="stylesheet" />
 <style>
-  :root{--navy:#0a2a5e;--navy-2:#0d346f;--red:#d9232e;--ink:#20303f;--muted:#5d6f83;--faint:#8b9cae;--line:#d9e1ec;--line-soft:#e6ecf3;--panel:#eef2f7;--serif:"Noto Serif", Georgia, serif;--sans:"Noto Sans", system-ui, sans-serif}
+  :root{--navy:#0a2a5e;--navy-2:#0d346f;--navy-deep:#071f47;--navy-footer:#04122c;--red:#d9232e;--red-dark:#b91c26;--ink:#20303f;--muted:#5d6f83;--faint:#8b9cae;--line:#d9e1ec;--line-soft:#e6ecf3;--bg:#f5f7fa;--panel:#eef2f7;--white:#ffffff;--serif:"Noto Serif", Georgia, serif;--sans:"Noto Sans", system-ui, sans-serif}
   *{box-sizing:border-box}
   body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);border-bottom:3px solid var(--navy)}
+  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);border-bottom:3px solid var(--navy);box-shadow:0 1px 0 var(--line-soft)}
   header::after{content:"";position:absolute;right:0;bottom:-3px;height:3px;width:180px;background:var(--red)}
-  .bar{display:flex;align-items:center;gap:28px;height:76px;max-width:860px;margin:0 auto;padding:0 28px}
-  .brand{font-family:var(--serif);font-weight:900;font-size:19px;color:var(--navy);text-decoration:none}
+  .bar{display:flex;align-items:center;gap:28px;height:76px;max-width:1380px;margin:0 auto;padding:0 28px}
+  .brand{display:flex;align-items:center;flex:none;text-decoration:none}
+  .brand img{height:52px;width:auto}
   nav.main{margin-left:auto;display:flex;align-items:center;gap:6px}
-  nav.main a{text-decoration:none;font-size:15px;color:var(--ink);padding:10px 12px}
+  nav.main a{text-decoration:none;font-size:15px;color:var(--ink);padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
   nav.main a:hover{color:var(--navy)}
-  nav.main a.active{color:var(--navy);font-weight:700}
+  nav.main a.active{color:var(--navy);font-weight:700;border-bottom-color:var(--navy)}
   .lang-switch{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid #b9c7da;border-radius:999px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em;white-space:nowrap}
   .lang-switch:hover{border-color:var(--navy);background:var(--panel)}
   main{max-width:860px;margin:0 auto;padding:48px 28px 90px}
@@ -43,25 +44,36 @@
   h1,h2,h3{font-family:var(--serif);color:var(--navy);margin:0;font-weight:900}
   h1{font-size:clamp(27px,3.4vw,40px);line-height:1.45;margin:14px 0 18px}
   .lead{font-size:17px;line-height:2;color:#33465c;border-left:3px solid var(--red);padding-left:20px;margin:0 0 34px}
-  h2{font-size:23px;margin:44px 0 14px}
+  h2{font-size:21px;margin:36px 0 12px}
   p{line-height:2.05;font-size:15.5px;color:#3c4f63;margin:0 0 16px}
   ul{margin:0 0 18px;padding-left:20px;line-height:2.05;font-size:15.5px;color:#3c4f63}
-  .trust-card{border:1px solid var(--line);background:#fff;padding:26px 28px;margin:0 0 18px}
+  .trust-card{border:1px solid var(--line-soft);background:#fff;padding:28px 30px;margin:0 0 18px}
   .trust-card h2{margin:0 0 10px}
   .trust-card p:last-child{margin-bottom:0}
   .trust-card .role{font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--faint);margin:0 0 8px}
   .disclaimer{margin-top:44px;background:var(--panel);padding:20px 24px;font-size:13px;line-height:1.9;color:var(--muted)}
   .next{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
-  .next a{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:0 22px;min-height:48px}
+  .next a{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:0 22px;min-height:48px}
   .next a.ghost{background:transparent;color:var(--navy);border:1px solid #b9c7da}
-  footer{border-top:1px solid var(--line-soft);padding:28px;text-align:center;color:var(--faint);font-size:13px;line-height:1.9}
-  footer a{color:var(--navy)}
-  @media(max-width:640px){main{padding:36px 22px 70px}nav.main a{padding:10px 6px}.trust-card{padding:22px.bar{gap:12px;padding:10px 18px;height:auto;min-height:64px;flex-wrap:wrap;row-gap:10px}.brand{font-size:16px}.lang-switch{margin-left:auto;min-height:44px;padding:0 12px}}
+    footer{background:var(--navy-footer);color:#93aacd;padding:70px 0 0}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,1fr);gap:44px;padding-bottom:52px}
+  footer .brand img{height:56px}
+  footer .co{color:#e8effa;font-weight:700;margin:20px 0 6px;font-size:15.5px}
+  footer .co-en{font-size:11.5px;letter-spacing:.14em;line-height:1.8;color:#7e97bd}
+  footer .slogan{font-size:13.5px;margin-top:18px;color:#93aacd}
+  footer h4{color:#7e97bd;font-size:12px;letter-spacing:.18em;margin:6px 0 14px;font-weight:700}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin-bottom:10px;font-size:14.5px}
+  footer a{color:#c9d8ee;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+  footer a:hover{color:#fff}
+  .foot-bar{border-top:1px solid #16305c;padding:22px 0 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px;color:#7e97bd}
+  .wrap{max-width:1380px;margin:0 auto;padding:0 28px}
+  @media(max-width:640px){main{padding:36px 22px 70px}nav.main a{padding:10px 6px}.trust-card{padding:22px.bar{gap:12px;padding:10px 18px;height:auto;min-height:64px;flex-wrap:wrap;row-gap:10px}.brand img{height:40px}.lang-switch{margin-left:auto;min-height:44px;padding:0 12px}.foot-grid{grid-template-columns:1fr;gap:28px}.wrap{padding:0 18px}footer{padding:48px 0 0}}
 </style>
 </head>
 <body>
 <header><div class="bar">
-<a class="brand" href="/en/">Hong Kong Century Family Office</a>
+<a class="brand" href="/en/" aria-label="Hong Kong Century Family Office"><img src="/logo.jpg" alt="Century Family Office SHIJIJIABAN — Hong Kong Century Family Office Limited" /></a>
 <nav class="main"><a href="/en/#insights">Insights</a><a href="/en/trust.html" class="active">Trust &amp; Credentials</a><a href="/en/">Back to Home</a></nav><a class="lang-switch" href="/trust.html" lang="zh-Hant" aria-label="切換到中文版">中文</a>
 </div></header>
 <main>
@@ -106,6 +118,47 @@
 <p class="disclaimer">This page is for general information only. It does not constitute investment, legal, tax or immigration advice. Please consult a qualified professional and refer to the latest official announcements before acting.</p>
 <div class="next"><a class="ghost" href="/en/">← Back to Home</a><a class="ghost" href="/en/#columns">Browse All Four Columns</a></div>
 </main>
-<footer>Hong Kong Century Family Office Limited<br /><a href="/en/">www.shijifo.com</a> · <a href="/en/#insights">Insights</a></footer>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/en/"><img src="/logo.jpg" alt="Century Family Office SHIJIJIABAN" /></a>
+        <p class="co">Hong Kong Century Family Office Limited</p>
+        <p class="co-en">HONG KONG CENTURY<br />FAMILY OFFICE LIMITED</p>
+        <p class="slogan">One family's Hong Kong — arranged once, managed for the long term.</p>
+      </div>
+      <div>
+        <h4>Core Services</h4>
+        <ul>
+          <li><a href="/en/#svc-wealth">Family Wealth &amp; Legacy</a></li>
+          <li><a href="/en/#svc-identity">Global Identity Planning</a></li>
+          <li><a href="/en/#svc-education">Next-Generation Education</a></li>
+          <li><a href="/en/#svc-health">Premium Healthcare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Insights</h4>
+        <ul>
+          <li><a href="/en/#insights">Hong Kong Identity Planning at a Glance</a></li>
+          <li><a href="/en/#insights">Wealth &amp; Legacy</a></li>
+          <li><a href="/en/#insights">Identity Planning</a></li>
+          <li><a href="/en/#insights">Education Planning</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hong Kong Office</h4>
+        <ul>
+          <li>Unit 3–4, 9/F, Wing On Plaza, 62 Mody Road, Tsim Sha Tsui, Kowloon, Hong Kong</li>
+          <li><a href="mailto:info@shijifo.com">info@shijifo.com</a></li>
+          <li><a href="/en/#contact">Submit a Request ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© 2026 Hong Kong Century Family Office Limited</span>
+      <span>This website is for general information only. It does not constitute investment, legal, tax, immigration or medical advice. Please consult a qualified professional and refer to the latest official announcements before acting.</span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

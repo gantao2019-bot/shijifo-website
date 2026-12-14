@@ -290,6 +290,8 @@
   .col-card ul a{font-size:14px;line-height:1.7;color:var(--navy);font-weight:700;text-decoration:none}
   .col-card ul a:hover{text-decoration:underline}
   .col-card .col-count{margin-top:auto;padding-top:16px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--faint)}
+  .col-card .col-more{align-self:flex-start;background:none;border:1px solid var(--line);color:var(--navy);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.06em;padding:8px 16px;margin:0 0 20px;cursor:pointer}
+  .col-card .col-more:hover{border-color:var(--navy);text-decoration:underline}
   .hero-stats.cert b{font-size:24px}
   /* ---------- Reader column nav ---------- */
   .colnav{margin-top:34px;border:1px solid var(--line);background:var(--panel);padding:24px 26px}
@@ -1292,6 +1294,30 @@
   reader.addEventListener('click',function(e){ if(e.target===reader) closeReader(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeReader(); });
 
+})();
+</script>
+<script>
+(function(){
+  // 首頁文章簡要列表最多展示最新 24 條，超出部分不在首頁渲染（文章頁本身保留）
+  var cards=document.querySelectorAll('.art-grid .art-card');
+  cards.forEach(function(c,i){ if(i>=24){ c.style.display='none'; c.setAttribute('aria-hidden','true'); } });
+  // 各專欄固定展示 8 個標題，超過 8 條加「更多」按鈕同頁展開/收起
+  document.querySelectorAll('.col-card').forEach(function(card){
+    var items=card.querySelectorAll('ul li');
+    if(items.length<=8) return;
+    var expanded=false;
+    function render(){
+      items.forEach(function(li,i){ li.style.display=(expanded||i<8)?'':'none'; });
+      btn.textContent=expanded?'收起 ↑':'更多（共 '+items.length+' 篇）↓';
+      btn.setAttribute('aria-expanded',expanded?'true':'false');
+    }
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='col-more';
+    btn.addEventListener('click',function(){ expanded=!expanded; render(); });
+    var count=card.querySelector('.col-count');
+    if(count){ card.insertBefore(btn,count); } else { card.appendChild(btn); }
+    render();
+  });
 })();
 </script>
 </body>

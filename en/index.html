@@ -274,6 +274,13 @@
   .reader-body ul{margin:0 0 18px;padding-left:20px;line-height:2.05;font-size:15.5px;color:#3c4f63}
   .reader-body .disclaimer{margin-top:44px;background:var(--panel);padding:20px 24px;font-size:13px;line-height:1.9;color:var(--muted)}
   .reader-body .next{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+  .reader-body .share{margin-top:44px;border-top:1px solid var(--line-soft);padding-top:28px}
+  .reader-body .share h3{font-size:15px;letter-spacing:.14em;margin:0 0 16px}
+  .reader-body .share-row{display:flex;gap:10px;flex-wrap:wrap}
+  .reader-body .share-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #b9c7da;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer;font-family:var(--sans)}
+  .reader-body .share-btn:hover{border-color:var(--navy);background:var(--panel)}
+  .reader-body .share-hint{font-size:13px;color:var(--muted);margin:12px 0 0;min-height:20px}
+
 
   .reveal{opacity:1;transform:none}
 
@@ -546,7 +553,7 @@
             <li><button type="button" data-article="hk-identity">Hong Kong Identity Planning at a Glance: How to Choose Between the Top Talent, Quality Migrant, Mainland Talents and Capital Investment Routes</button></li>
             <li><button type="button" data-article="ttps-a">Top Talent Pass Scheme Category A: It's Not Your Salary Figure That Counts — It's Audited Accounts and Tax Proof</button></li>
             <li><button type="button" data-article="ttps-liangzhi-liangdan">Top Talent Pass Scheme Renewal: 'Two Addresses, Two Statements' Tests Real Life, Not a Paper Address</button></li>
-            <li><a href="/en/articles/identity-choice.html">Identity Planning Should Serve the Family's Overall Choices</a></li>
+            <li><a href="/en/articles/identity-choice.html">Identity Planning Should Serve the Family\'s Overall Choices</a></li>
           </ul>
           <p class="col-count">4 articles · Updated regularly</p>
         </article>
@@ -576,7 +583,7 @@
           <ul>
             <li><a href="/en/articles/edu-dse-vs-ib.html">DSE or IB? Choosing the Wrong Path Costs More Than a Bad Exam Result</a></li>
             <li><button type="button" data-article="edu-timeline">After Securing Hong Kong Identity, the Most Underestimated Step in Your Child's Schooling</button></li>
-            <li><a href="/en/articles/education-future.html">Education Decisions Should Look to Your Child's Longer-Term Future</a></li>
+            <li><a href="/en/articles/education-future.html">Education Decisions Should Look to Your Child\'s Longer-Term Future</a></li>
           </ul>
           <p class="col-count">2 articles · Updated regularly</p>
         </article>
@@ -737,13 +744,13 @@
         </a>
         <a class="art-card reveal" href="/en/articles/identity-choice.html">
           <span class="cat">02 / GLOBAL MOBILITY · Identity Planning</span>
-          <h3>Identity Planning Should Serve the Family's Overall Choices</h3>
+          <h3>Identity Planning Should Serve the Family\'s Overall Choices</h3>
           <p>Residence, education, careers and asset arrangements need to be considered within a single framework.</p>
           <span class="go">Read the Full Article <span>→</span></span>
         </a>
         <a class="art-card reveal" href="/en/articles/education-future.html">
           <span class="cat">03 / NEXT GENERATION · Education Planning</span>
-          <h3>Education Decisions Should Look to Your Child's Longer-Term Future</h3>
+          <h3>Education Decisions Should Look to Your Child\'s Longer-Term Future</h3>
           <p>A good path leads not only to a school, but also supports capability, perspective and life choices.</p>
           <span class="go">Read the Full Article <span>→</span></span>
         </a>
@@ -1036,7 +1043,7 @@
     business:{name:'Hong Kong Setup for Entrepreneurs',anchor:'col-business',list:['bank-account']},
     policy:{name:'Policy & Case Insights',anchor:'col-policy',list:['edu-dse-vs-ib','edu-timeline','education-future']}
   };
-  var pageTitles={'edu-dse-vs-ib':'DSE or IB? Choosing the Wrong Path Costs More Than a Bad Exam Result','identity-choice':'Identity Planning Should Serve the Family's Overall Choices','family-legacy':'The Heart of Wealth Succession Is More Than Transferring Assets','education-future':'Education Decisions Should Look to Your Child's Longer-Term Future'};
+  var pageTitles={'edu-dse-vs-ib':'DSE or IB? Choosing the Wrong Path Costs More Than a Bad Exam Result','identity-choice':'Identity Planning Should Serve the Family\'s Overall Choices','family-legacy':'The Heart of Wealth Succession Is More Than Transferring Assets','education-future':'Education Decisions Should Look to Your Child\'s Longer-Term Future'};
   function navHtml(key,a){
     if(!a.col||!COLS[a.col]) return '';
     var c=COLS[a.col];
@@ -1047,6 +1054,17 @@
       +(a.rel?'<p>Related articles: '+a.rel.map(function(k){if(articles[k]){return '<button type="button" class="colnav-link" data-open="'+k+'">'+articles[k].title+'</button>';}return '<a href="/en/articles/'+k+'.html" class="colnav-link">'+pageTitles[k]+'</a>';}).join(', ')+'</p>':'')
       +'<p><a href="/en/#columns" class="colnav-a">Browse all four columns →</a></p></div>';
   }
+  function shareHtml(key,a){
+    var url='https://www.shijifo.com/en/articles/'+key+'.html';
+    var t=encodeURIComponent(a.title), u=encodeURIComponent(url);
+    return '<div class="share"><h3>Share this article</h3><div class="share-row">'
+      +'<a class="share-btn" href="https://wa.me/?text='+t+'%20'+u+'" target="_blank" rel="noopener">WhatsApp</a>'
+      +'<a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u='+u+'" target="_blank" rel="noopener">Facebook</a>'
+      +'<a class="share-btn" href="https://twitter.com/intent/tweet?text='+t+'&url='+u+'" target="_blank" rel="noopener">X</a>'
+      +'<a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url='+u+'" target="_blank" rel="noopener">LinkedIn</a>'
+      +'<button class="share-btn" type="button" data-copy="'+url+'" data-msg="Link copied">Copy link</button>'
+      +'</div><p class="share-hint"></p></div>';
+  }
   function openArticle(key){
     var a=articles[key]; if(!a) return;
     var html='<p class="kicker">'+a.cat+'</p>'
@@ -1055,6 +1073,7 @@
       +'<p class="lead">'+a.lead+'</p>'
       +a.body
       +navHtml(key,a)
+      +shareHtml(key,a)
       +'<div class="disclaimer">'+DIS+'</div>'
       +'<div class="next"><a class="btn navy" href="/en/#contact" id="readerCta">Submit a request on this topic ↗</a></div>';
     rbody.innerHTML=html;
@@ -1063,6 +1082,8 @@
     reader.querySelector('.reader-panel').scrollTop=0;
     var cta=document.getElementById('readerCta');
     cta.addEventListener('click',closeReader);
+    rbody.querySelectorAll('[data-copy]').forEach(function(b){ b.addEventListener('click',function(){ var url=b.getAttribute('data-copy'),label=b.textContent,h=rbody.querySelector('.share-hint'); function done(){ b.textContent='✓'; if(h){h.textContent=b.getAttribute('data-msg');} setTimeout(function(){b.textContent=label; if(h){h.textContent='';}},2500); } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,function(){ window.prompt(url,url); }); } else { window.prompt(url,url); } }); });
+
     rbody.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ openArticle(b.getAttribute('data-open')); }); });
     rbody.querySelectorAll('a.colnav-a').forEach(function(l){ l.addEventListener('click',function(){ closeReader(); }); });
     document.getElementById('readerBack').focus();

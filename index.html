@@ -273,6 +273,13 @@
   .reader-body ul{margin:0 0 18px;padding-left:20px;line-height:2.05;font-size:15.5px;color:#3c4f63}
   .reader-body .disclaimer{margin-top:44px;background:var(--panel);padding:20px 24px;font-size:13px;line-height:1.9;color:var(--muted)}
   .reader-body .next{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+  .reader-body .share{margin-top:44px;border-top:1px solid var(--line-soft);padding-top:28px}
+  .reader-body .share h3{font-size:15px;letter-spacing:.14em;margin:0 0 16px}
+  .reader-body .share-row{display:flex;gap:10px;flex-wrap:wrap}
+  .reader-body .share-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #b9c7da;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer;font-family:var(--sans)}
+  .reader-body .share-btn:hover{border-color:var(--navy);background:var(--panel)}
+  .reader-body .share-hint{font-size:13px;color:var(--muted);margin:12px 0 0;min-height:20px}
+
 
   .reveal{opacity:1;transform:none}
 
@@ -1357,6 +1364,19 @@
       +(a.rel?'<p>相關文章：'+a.rel.map(function(k){if(articles[k]){return '<button type="button" class="colnav-link" data-open="'+k+'">'+articles[k].title+'</button>';}return '<a href="/articles/'+k+'.html" class="colnav-link">'+pageTitles[k]+'</a>';}).join('、')+'</p>':'')
       +'<p><a href="#columns" class="colnav-a">瀏覽全部四個專欄 →</a></p></div>';
   }
+  function shareHtml(key,a){
+    var url='https://www.shijifo.com/articles/'+key+'.html';
+    var t=encodeURIComponent(a.title), u=encodeURIComponent(url);
+    return '<div class="share"><h3>分享這篇文章</h3><div class="share-row">'
+      +'<a class="share-btn" href="https://wa.me/?text='+t+'%20'+u+'" target="_blank" rel="noopener">WhatsApp</a>'
+      +'<a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u='+u+'" target="_blank" rel="noopener">Facebook</a>'
+      +'<a class="share-btn" href="https://twitter.com/intent/tweet?text='+t+'&url='+u+'" target="_blank" rel="noopener">X</a>'
+      +'<a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url='+u+'" target="_blank" rel="noopener">LinkedIn</a>'
+      +'<a class="share-btn" href="https://service.weibo.com/share/share.php?url='+u+'&title='+t+'" target="_blank" rel="noopener">微博</a>'
+      +'<button class="share-btn" type="button" data-copy="'+url+'" data-msg="連結已複製，到微信貼上分享">微信</button>'
+      +'<button class="share-btn" type="button" data-copy="'+url+'" data-msg="連結已複製">複製連結</button>'
+      +'</div><p class="share-hint"></p></div>';
+  }
   function openArticle(key){
     var a=articles[key]; if(!a) return;
     var html='<p class="kicker">'+a.cat+'</p>'
@@ -1365,6 +1385,7 @@
       +'<p class="lead">'+a.lead+'</p>'
       +a.body
       +navHtml(key,a)
+      +shareHtml(key,a)
       +'<div class="disclaimer">'+DIS+'</div>'
       +'<div class="next"><a class="btn navy" href="#contact" id="readerCta">就這個話題提交需求 ↗</a></div>';
     rbody.innerHTML=html;
@@ -1373,6 +1394,8 @@
     reader.querySelector('.reader-panel').scrollTop=0;
     var cta=document.getElementById('readerCta');
     cta.addEventListener('click',closeReader);
+    rbody.querySelectorAll('[data-copy]').forEach(function(b){ b.addEventListener('click',function(){ var url=b.getAttribute('data-copy'),label=b.textContent,h=rbody.querySelector('.share-hint'); function done(){ b.textContent='✓'; if(h){h.textContent=b.getAttribute('data-msg');} setTimeout(function(){b.textContent=label; if(h){h.textContent='';}},2500); } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,function(){ window.prompt(url,url); }); } else { window.prompt(url,url); } }); });
+
     rbody.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ openArticle(b.getAttribute('data-open')); }); });
     rbody.querySelectorAll('a.colnav-a').forEach(function(l){ l.addEventListener('click',function(){ closeReader(); }); });
     document.getElementById('readerBack').focus();

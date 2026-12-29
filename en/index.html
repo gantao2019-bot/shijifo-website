@@ -15,6 +15,9 @@
 <meta property="og:url" content="https://www.shijifo.com/en/" />
 <meta property="og:image" content="https://www.shijifo.com/logo.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Hong Kong Century Family Office Limited | One family's Hong Kong — arranged once, managed for the long term" />
+<meta name="twitter:description" content="Hong Kong Century Family Office Limited — identity, wealth and legacy, handled end to end by one Hong Kong family office. Starting with Hong Kong identity, we coordinate education, insurance and asset allocation." />
+<meta name="twitter:image" content="https://www.shijifo.com/logo.jpg" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -1040,6 +1043,29 @@
         +'<p><strong>Note:</strong> This article is for general information only and does not constitute immigration legal advice. For specific application and renewal arrangements, please follow the latest official guidance of the Hong Kong Immigration Department and consult a licensed professional.</p>'
     },
   };
+
+  /* Share-card sync: modal article must own the URL/title/meta so native
+     browser/WeChat sharing captures this article, not the homepage. */
+  var HOME={title:document.title,url:location.pathname+location.search+location.hash};
+  function metaEl(sel){return document.querySelector(sel);}
+  function setMeta(sel,val){var m=metaEl(sel);if(m)m.setAttribute('content',val);}
+  function getMeta(sel){var m=metaEl(sel);return m?m.getAttribute('content'):'';}
+  HOME.desc=getMeta('meta[name="description"]');HOME.ogTitle=getMeta('meta[property="og:title"]');
+  HOME.ogDesc=getMeta('meta[property="og:description"]');HOME.ogType=getMeta('meta[property="og:type"]');
+  HOME.ogUrl=getMeta('meta[property="og:url"]');
+  var canonEl=metaEl('link[rel="canonical"]');HOME.canon=canonEl?canonEl.getAttribute('href'):'';
+  function applyMeta(title,desc,url,type){
+    document.title=title;setMeta('meta[name="description"]',desc);
+    setMeta('meta[property="og:title"]',title);setMeta('meta[property="og:description"]',desc);
+    setMeta('meta[property="og:type"]',type);setMeta('meta[property="og:url"]',url);
+    setMeta('meta[name="twitter:title"]',title);setMeta('meta[name="twitter:description"]',desc);
+    if(canonEl)canonEl.setAttribute('href',url);
+  }
+  function restoreHomeMeta(){applyMeta(HOME.title,HOME.desc,HOME.ogUrl,HOME.ogType);
+    setMeta('meta[property="og:title"]',HOME.ogTitle);
+    setMeta('meta[name="twitter:title"]',HOME.ogTitle);
+    if(canonEl)canonEl.setAttribute('href',HOME.canon);}
+  var readerOpen=false;
   var reader=document.getElementById('reader'), rbody=document.getElementById('readerBody');
   var COLS={
     identity:{name:'Hong Kong Identity at a Glance',anchor:'col-identity',list:['hk-identity','ttps-a','ttps-liangzhi-liangdan','identity-choice']},
@@ -1069,7 +1095,7 @@
       +'<button class="share-btn" type="button" data-copy="'+url+'" data-msg="Link copied">Copy link</button>'
       +'</div><p class="share-hint"></p></div>';
   }
-  function openArticle(key){
+  function openArticle(key,fromPop){
     var a=articles[key]; if(!a) return;
     var html='<p class="kicker">'+a.cat+'</p>'
       +'<h2 id="readerTitle">'+a.title+'</h2>'
@@ -1081,18 +1107,32 @@
       +'<div class="disclaimer">'+DIS+'</div>'
       +'<div class="next"><a class="btn navy" href="/en/#contact" id="readerCta">Submit a request on this topic ↗</a></div>';
     rbody.innerHTML=html;
+    var artPath='/en/articles/'+key+'.html';
+    applyMeta(a.title+' | Hong Kong Century Family Office Limited',a.lead,'https://www.shijifo.com'+artPath,'article');
+    if(!fromPop){try{ if(readerOpen){history.replaceState({article:key},'',artPath);} else {history.pushState({article:key},'',artPath);} }catch(e){}}
+    readerOpen=true;
     reader.classList.add('open');
     document.body.style.overflow='hidden';
     reader.querySelector('.reader-panel').scrollTop=0;
     var cta=document.getElementById('readerCta');
-    cta.addEventListener('click',closeReader);
+    cta.addEventListener('click',function(){closeReader('anchor');});
     rbody.querySelectorAll('[data-copy]').forEach(function(b){ b.addEventListener('click',function(){ var url=b.getAttribute('data-copy'),label=b.textContent,h=rbody.querySelector('.share-hint'); function done(){ b.textContent='✓'; if(h){h.textContent=b.getAttribute('data-msg');} setTimeout(function(){b.textContent=label; if(h){h.textContent='';}},2500); } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,function(){ window.prompt(url,url); }); } else { window.prompt(url,url); } }); });
 
     rbody.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ openArticle(b.getAttribute('data-open')); }); });
-    rbody.querySelectorAll('a.colnav-a').forEach(function(l){ l.addEventListener('click',function(){ closeReader(); }); });
+    rbody.querySelectorAll('a.colnav-a').forEach(function(l){ l.addEventListener('click',function(){ closeReader('anchor'); }); });
     document.getElementById('readerBack').focus();
   }
-  function closeReader(){ reader.classList.remove('open'); document.body.style.overflow=''; }
+  function closeReader(mode){
+    if(!readerOpen){reader.classList.remove('open');document.body.style.overflow='';return;}
+    readerOpen=false;reader.classList.remove('open');document.body.style.overflow='';restoreHomeMeta();
+    if(mode==='pop')return;
+    if(mode==='anchor'){try{history.replaceState(null,'',HOME.url);}catch(e){}return;}
+    if(history.state&&history.state.article){history.back();}
+  }
+  window.addEventListener('popstate',function(e){
+    if(e.state&&e.state.article&&articles[e.state.article]){openArticle(e.state.article,true);}
+    else if(readerOpen){closeReader('pop');}
+  });
   document.querySelectorAll('[data-article]').forEach(function(b){
     b.addEventListener('click',function(){ openArticle(b.getAttribute('data-article')); });
   });
